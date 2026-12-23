@@ -256,7 +256,8 @@ def ssh_copy_id(
         lookup = ssh_config.lookup(host)
         host = lookup.get('hostname', host)
         port = int(lookup.get('port', port))
-        user = lookup.get('user', user)
+        if user is None:
+            user = lookup.get('user')
         if debug:
             print(f"[DEBUG] Loaded SSH config from {ssh_config_path}: {lookup}")
         if lookup.get('identityfile'):

@@ -13,7 +13,8 @@ A Python implementation of the OpenSSH `ssh-copy-id` workflow for installing an 
 - Supports SFTP install mode (`-s`) for restricted-shell servers
 - Best-effort passthrough of common `-o` SSH options (e.g. `StrictHostKeyChecking`,
   `UserKnownHostsFile`, `ConnectTimeout`, `IdentitiesOnly`, `Port`)
-- Supports SSH config lookups and an alternative config file (`-F`)
+- Supports SSH config lookups and an alternative config file (`-F`); an explicitly
+  supplied `USER` takes precedence over the config's `User` setting
 - Accepts either `user host` or `user@host`
 - Includes debug output for troubleshooting (`-x`)
 
